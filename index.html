@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather Dashboard</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js for the temperature chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <main class="app" id="app">
+    <header class="header">
+      <div class="brand">
+        <h1>Weather Dashboard</h1>
+        <button id="install-btn" class="install hidden" aria-hidden="true">Install</button>
+      </div>
+
+      <form id="search-form" class="search" autocomplete="off">
+        <label for="city">Search city</label>
+        <div class="search-row">
+          <input id="city" name="city" placeholder="e.g. London" aria-label="Search city" />
+          <button type="submit">Search</button>
+        </div>
+        <ul id="suggestions" class="suggestions" aria-label="Search suggestions"></ul>
+      </form>
+
+      <div class="controls">
+        <div id="status" class="status" aria-live="polite"></div>
+        <div class="unit-toggle">
+          <label for="unit">Unit</label>
+          <select id="unit" aria-label="Temperature unit">
+            <option value="C">°C</option>
+            <option value="F">°F</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <section id="current" class="current hidden" aria-label="Current weather">
+      <div class="current-top">
+        <div class="location">
+          <h2 id="location-name"></h2>
+          <p id="current-time" class="muted"></p>
+        </div>
+        <div class="current-main">
+          <div class="temp" id="current-temp"></div>
+          <div class="current-desc" id="current-desc"></div>
+          <div class="meta">
+            <span id="current-wind"></span>
+            <span id="current-humidity"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="current-bottom">
+        <canvas id="temp-chart" height="120" aria-label="7 day temperature chart"></canvas>
+      </div>
+    </section>
+
+    <section id="forecast" class="forecast hidden" aria-label="7 day forecast">
+      <h3>7-day forecast</h3>
+      <div id="forecast-cards" class="cards" role="list"></div>
+    </section>
+
+    <footer class="footer">
+      <small>
+        Uses Open‑Meteo for geocoding & forecast (no API key). Works offline with PWA support.
+      </small>
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
